@@ -112,6 +112,7 @@ module Structure = struct
        | Ptyp_variant (rows, _, _) -> List.concat_map rows ~f:check_row_field
        | Ptyp_poly (_, _) -> [ unsupported ~loc "polymorphic type" ]
        | Ptyp_package _ -> [ unsupported ~loc "first-class module type" ]
+       | Ptyp_open _ -> [ unsupported ~loc "local module open" ]
        | Ptyp_extension _ -> [ unsupported ~loc "ppx extension" ])
 
   and check_row_field row =
